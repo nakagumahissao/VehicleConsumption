@@ -1,0 +1,102 @@
+﻿@page "/autoconsumption"
+@attribute [StreamRendering]
+
+
+<PageTitle>Consumption</PageTitle>
+
+<h1>Consumption</h1>
+
+<p>Enter the data</p>
+
+<form method="post" @onsubmit="Submit" @formname="autoconsumption">
+    <AntiforgeryToken />
+    <div style="margin-bottom: 8px">
+        <label>Cylinders:</label>
+		<InputNumber @bind-Value="Input!.Cylinders" />
+    </div>
+	<div style="margin-bottom: 8px">
+        <label>Displacement:</label>
+		<InputNumber @bind-Value="Input!.Displacement" />
+    </div>
+
+	<div style="margin-bottom: 8px">
+        <label>Horsepower:</label>
+		<InputNumber @bind-Value="Input!.Horsepower" />
+    </div>
+
+	<div style="margin-bottom: 8px">
+		<label>Weight:</label>
+		<InputNumber @bind-Value="Input!.Weight" />
+	</div>
+
+	<div style="margin-bottom: 8px">
+		<label>Acceleration:</label>
+		<InputNumber @bind-Value="Input!.Acceleration" />
+	</div>
+
+	<div style="margin-bottom: 8px">
+		<label>Model Year:</label>
+		<InputNumber @bind-Value="Input!.Model_year" />
+	</div>
+
+	<div style="margin-bottom: 8px">
+		<label>Origin:</label>
+		<InputNumber @bind-Value="Input!.Origin" />
+	</div>
+
+	<div style="margin-bottom: 8px">
+		<label>Car Name:</label>
+		<InputText @bind-Value="Input!.Car_name" />
+	</div>
+
+	<button type="submit" class="btn btn-primary">Submit</button>
+</form>
+
+@if (result != null)
+{
+	<div style="margin-top: 20px">
+		<h2>Results</h2>
+		<p>Consumption for this Car: @result gallons per mile.</p>
+	</div>
+}
+
+@code {
+	[SupplyParameterFromForm]
+	public ConsumptionModel? Input { get; set; }
+
+	public float? result;
+
+	protected override void OnInitialized() => Input ??= new();	
+
+	public class ConsumptionModel
+	{
+		public float? Cylinders { get; set; }
+		public float? Displacement { get; set; }
+		public float? Horsepower { get; set; }
+		public float? Weight { get; set; }
+		public float? Acceleration { get; set; }
+		public float? Model_year { get; set; }
+		public float? Origin { get; set; }
+		public string Car_name { get; set; } = "Daimler";
+	}
+
+	private void Submit()
+	{
+		VehicleConsumptionModel.ModelInput sampleData = new()
+		{
+			Cylinders = Input.Cylinders ?? 0f,
+			Displacement = Input.Displacement ?? 0f,
+			Horsepower = Input.Horsepower ?? 0f,
+			Weight = Input.Weight ?? 0f,
+			Acceleration = Input.Acceleration ?? 0f,
+			Model_year = Input.Model_year ?? 0f,
+			Origin = Input.Origin ?? 1f,
+			Car_name = Input.Car_name ?? "Daimler",
+			Mpg = 1f,
+		};
+
+		//Load model and predict output
+		var r = VehicleConsumptionModel.Predict(sampleData);
+		result = r.Score;
+	}
+}

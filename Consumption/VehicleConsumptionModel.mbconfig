@@ -1,0 +1,447 @@
+﻿{
+  "Scenario": "Regression",
+  "DataSource": {
+    "Version": 3,
+    "EscapeCharacter": "\"",
+    "ReadMultiLines": false,
+    "KeepDiacritics": false,
+    "KeepPunctuations": false,
+    "AllowQuoting": false,
+    "Type": "TabularFile",
+    "FilePath": "C:\\Users\\nakag_l8pjkkk\\Documents\\Projects\\auto-mpg.csv",
+    "Delimiter": ",",
+    "DecimalMarker": ".",
+    "HasHeader": true,
+    "ColumnProperties": [
+      {
+        "ColumnName": "mpg",
+        "ColumnPurpose": "Label",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "cylinders",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "displacement",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "horsepower",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "weight",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "acceleration",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "model year",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "origin",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "car name",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      }
+    ]
+  },
+  "Environment": {
+    "Type": "LocalCPU",
+    "Version": 1
+  },
+  "RunHistory": {
+    "Version": 3,
+    "Type": "Result",
+    "Trials": [
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "LightGbmRegression",
+        "Score": 0.87076791114142016,
+        "RuntimeInSeconds": 0.227,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e5",
+          "e0": {
+            "OutputColumnNames": [
+              "car name"
+            ],
+            "InputColumnNames": [
+              "car name"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "cylinders",
+              "displacement",
+              "horsepower",
+              "weight",
+              "acceleration",
+              "model year",
+              "origin"
+            ],
+            "InputColumnNames": [
+              "cylinders",
+              "displacement",
+              "horsepower",
+              "weight",
+              "acceleration",
+              "model year",
+              "origin"
+            ]
+          },
+          "e2": {
+            "InputColumnNames": [
+              "car name",
+              "cylinders",
+              "displacement",
+              "horsepower",
+              "weight",
+              "acceleration",
+              "model year",
+              "origin"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e5": {
+            "NumberOfLeaves": 843,
+            "MinimumExampleCountPerLeaf": 20,
+            "LearningRate": 0.18560911067697689,
+            "NumberOfTrees": 129,
+            "SubsampleFraction": 0.21328169378170783,
+            "MaximumBinCountPerFeature": 307,
+            "FeatureFraction": 0.97767597931436234,
+            "L1Regularization": 3.9083275472304355E-10,
+            "L2Regularization": 0.89112752489825042,
+            "LabelColumnName": "mpg",
+            "FeatureColumnName": "Features"
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "LightGbmRegression",
+        "Score": 0.87044057916215822,
+        "RuntimeInSeconds": 0.174,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e5",
+          "e0": {
+            "OutputColumnNames": [
+              "car name"
+            ],
+            "InputColumnNames": [
+              "car name"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "cylinders",
+              "displacement",
+              "horsepower",
+              "weight",
+              "acceleration",
+              "model year",
+              "origin"
+            ],
+            "InputColumnNames": [
+              "cylinders",
+              "displacement",
+              "horsepower",
+              "weight",
+              "acceleration",
+              "model year",
+              "origin"
+            ]
+          },
+          "e2": {
+            "InputColumnNames": [
+              "car name",
+              "cylinders",
+              "displacement",
+              "horsepower",
+              "weight",
+              "acceleration",
+              "model year",
+              "origin"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e5": {
+            "NumberOfLeaves": 755,
+            "MinimumExampleCountPerLeaf": 20,
+            "LearningRate": 0.18565791509529589,
+            "NumberOfTrees": 140,
+            "SubsampleFraction": 0.20581770586807455,
+            "MaximumBinCountPerFeature": 306,
+            "FeatureFraction": 0.97703658388183168,
+            "L1Regularization": 4.2187293694455878E-10,
+            "L2Regularization": 0.89911663538045294,
+            "LabelColumnName": "mpg",
+            "FeatureColumnName": "Features"
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "LightGbmRegression",
+        "Score": 0.86856311925604468,
+        "RuntimeInSeconds": 0.128,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e5",
+          "e0": {
+            "OutputColumnNames": [
+              "car name"
+            ],
+            "InputColumnNames": [
+              "car name"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "cylinders",
+              "displacement",
+              "horsepower",
+              "weight",
+              "acceleration",
+              "model year",
+              "origin"
+            ],
+            "InputColumnNames": [
+              "cylinders",
+              "displacement",
+              "horsepower",
+              "weight",
+              "acceleration",
+              "model year",
+              "origin"
+            ]
+          },
+          "e2": {
+            "InputColumnNames": [
+              "car name",
+              "cylinders",
+              "displacement",
+              "horsepower",
+              "weight",
+              "acceleration",
+              "model year",
+              "origin"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e5": {
+            "NumberOfLeaves": 722,
+            "MinimumExampleCountPerLeaf": 20,
+            "LearningRate": 0.20119202605329325,
+            "NumberOfTrees": 100,
+            "SubsampleFraction": 0.21396441683563916,
+            "MaximumBinCountPerFeature": 307,
+            "FeatureFraction": 0.97949325778547014,
+            "L1Regularization": 4.1615008164517864E-10,
+            "L2Regularization": 0.86696249414859294,
+            "LabelColumnName": "mpg",
+            "FeatureColumnName": "Features"
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "LightGbmRegression",
+        "Score": 0.8665987368157394,
+        "RuntimeInSeconds": 0.196,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e5",
+          "e0": {
+            "OutputColumnNames": [
+              "car name"
+            ],
+            "InputColumnNames": [
+              "car name"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "cylinders",
+              "displacement",
+              "horsepower",
+              "weight",
+              "acceleration",
+              "model year",
+              "origin"
+            ],
+            "InputColumnNames": [
+              "cylinders",
+              "displacement",
+              "horsepower",
+              "weight",
+              "acceleration",
+              "model year",
+              "origin"
+            ]
+          },
+          "e2": {
+            "InputColumnNames": [
+              "car name",
+              "cylinders",
+              "displacement",
+              "horsepower",
+              "weight",
+              "acceleration",
+              "model year",
+              "origin"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e5": {
+            "NumberOfLeaves": 814,
+            "MinimumExampleCountPerLeaf": 20,
+            "LearningRate": 0.1865483380925558,
+            "NumberOfTrees": 152,
+            "SubsampleFraction": 0.20551670442211206,
+            "MaximumBinCountPerFeature": 304,
+            "FeatureFraction": 0.98321131845882948,
+            "L1Regularization": 3.8191730454210244E-10,
+            "L2Regularization": 0.83527865576991711,
+            "LabelColumnName": "mpg",
+            "FeatureColumnName": "Features"
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "LightGbmRegression",
+        "Score": 0.86432530323917711,
+        "RuntimeInSeconds": 0.293,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e5",
+          "e0": {
+            "OutputColumnNames": [
+              "car name"
+            ],
+            "InputColumnNames": [
+              "car name"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "cylinders",
+              "displacement",
+              "horsepower",
+              "weight",
+              "acceleration",
+              "model year",
+              "origin"
+            ],
+            "InputColumnNames": [
+              "cylinders",
+              "displacement",
+              "horsepower",
+              "weight",
+              "acceleration",
+              "model year",
+              "origin"
+            ]
+          },
+          "e2": {
+            "InputColumnNames": [
+              "car name",
+              "cylinders",
+              "displacement",
+              "horsepower",
+              "weight",
+              "acceleration",
+              "model year",
+              "origin"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e5": {
+            "NumberOfLeaves": 806,
+            "MinimumExampleCountPerLeaf": 20,
+            "LearningRate": 0.19240792437741283,
+            "NumberOfTrees": 209,
+            "SubsampleFraction": 0.1978969237384918,
+            "MaximumBinCountPerFeature": 306,
+            "FeatureFraction": 0.9804123502443749,
+            "L1Regularization": 4.7926528059695671E-10,
+            "L2Regularization": 0.85024224181538011,
+            "LabelColumnName": "mpg",
+            "FeatureColumnName": "Features"
+          }
+        }
+      }
+    ],
+    "Estimators": {
+      "e0": "OneHotEncoding",
+      "e1": "ReplaceMissingValues",
+      "e2": "Concatenate",
+      "e3": "FastTreeRegression",
+      "e4": "FastForestRegression",
+      "e5": "LightGbmRegression",
+      "e6": "LbfgsPoissonRegressionRegression",
+      "e7": "SdcaRegression"
+    },
+    "Schema": "e0 * e1 * e2 * (e3 + e4 + e5 + e6 + e7)",
+    "MetricName": "RSquared",
+    "ModelFilePath": "C:\\Users\\nakag_l8pjkkk\\Documents\\Projects\\Consumption\\Consumption\\VehicleConsumptionModel.mlnet"
+  },
+  "Type": "TrainingConfig",
+  "Version": 5,
+  "TrainingOption": {
+    "Version": 2,
+    "Subsampling": false,
+    "Type": "RegressionTrainingOption",
+    "TrainingTime": 120,
+    "LabelColumn": "mpg",
+    "ValidationOption": {
+      "Version": 0,
+      "Type": "CrossValidationValidationOption",
+      "NumberOfFolds": 5
+    }
+  }
+}
